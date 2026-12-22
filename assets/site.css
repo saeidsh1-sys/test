@@ -377,3 +377,6 @@ body:has(.callbar) footer{padding-bottom:7rem}}
 @media print{header.site,.mobile-nav,footer,.callbar,.intake-head,.prog,.q-nav,.q-intro,.q-status,.alert,.skip{display:none!important}.sum{background:none;padding:0}.intake-body{padding:0}}
 .skyline{overflow:visible}
 .area-opt{align-content:start}
+
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.btn[disabled]{opacity:.6;cursor:default}

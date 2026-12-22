@@ -1,8 +1,9 @@
-/* Lumen Law intake questionnaire. Runs only in the visitor's browser: nothing is stored or sent until they choose to email it. */
+/* Lumen Law intake questionnaire. Runs in the visitor's browser: nothing is stored, and nothing is sent until they press send. */
 (function(){
 'use strict';
 var root=document.getElementById('intake'); if(!root) return;
 var EMAIL='info@lumenlawcorp.ca', PHONE='604-780-5565';
+var ENDPOINT='__ENDPOINT__';
 var S={areas:[],v:{}}, step=0;
 
 var YN=['Yes','No'], YNU=['Yes','No','Not sure'];
@@ -302,23 +303,45 @@ function review(){
  var subj='Intake: '+S.areas.map(function(a){return a==='unsure'?'General':A[a].name;}).join(', ')+' - '+(S.v.a_name||'');
  function copy(done){ var ta=pre; function sel(){ var r=document.createRange(); r.selectNodeContents(ta); var s=getSelection(); s.removeAllRanges(); s.addRange(r); st.textContent='Your answers are selected. Copy them with your keyboard or the menu.'; }
   try{ navigator.clipboard.writeText(text).then(done,sel); }catch(e){ sel(); } }
+ function byEmail(){
+  var full='mailto:'+EMAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(text);
+  var short='mailto:'+EMAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent('[Paste your answers here. They have been copied for you.]\n');
+  var long=full.length>7500;
+  copy(function(){ st.textContent=(long?'Your answers are long, so we copied them. Paste them into the email, then press send.':'Your email app should open now. Press send there.')+' If nothing opens, paste your copied answers into an email to '+EMAIL+'.'; });
+  location.href=long?short:full; }
+ var trap=el('input',{type:'text',name:'website',tabindex:'-1',autocomplete:'off','aria-hidden':'true','class':'hp'});
+ var mail=el('button',{type:'button','class':'btn btn-quiet',text:'Email my answers instead',hidden:true,onclick:byEmail});
+ var sendBtn=el('button',{type:'button','class':'btn btn-gold',text:'Send my answers',onclick:function(){
+  sendBtn.disabled=true; sendBtn.textContent='Sending'; st.textContent='';
+  var ctl=window.AbortController?new AbortController():null, tm=setTimeout(function(){ if(ctl) ctl.abort(); },25000);
+  var name=S.v.a_name||'', email=S.v.a_email||'';
+  fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},signal:ctl?ctl.signal:undefined,body:JSON.stringify({summary:text,name:name,email:email,canEmail:!has('a_vm','No, please do not leave messages'),areas:S.areas.map(function(a){return a==='unsure'?'General':A[a].name;}).join(', '),urgent:u.length>0,website:trap.value})})
+  .then(function(r){ return r.json(); }).then(function(r){ clearTimeout(tm); if(!r||!r.ok) throw new Error('refused'); sent(u.length>0); })
+  .catch(function(){ clearTimeout(tm); sendBtn.disabled=false; sendBtn.textContent='Try again'; mail.hidden=false; st.textContent='Your answers may not have reached us. Try again, email them instead, or call '+PHONE+'.'; });
+ }});
  var pre=el('pre',{'class':'sum',id:'sum',tabindex:'0','aria-label':'Your answers',text:text});
  root.appendChild(el('div',{'class':'rev'},[
   el('h2',{tabindex:'-1',text:'Review and send'}),
   u.length?el('div',{'class':'alert',role:'note'},[el('p',{},[el('strong',{text:'Your matter may be time-sensitive.'})]),el('p',{text:'Please send this now and also call '+PHONE+'. A form or an email does not stop a deadline. If a date has already passed, still call, because exceptions sometimes apply.'})]):null,
-  el('p',{'class':'q-intro',text:'Nothing has been sent yet. “Email my answers” opens your email app with everything filled in, and you press send there. We will check for conflicts and get back to you about next steps and cost.'}),
+  el('p',{'class':'q-intro',text:'Nothing has been sent yet. Check your answers, then send them to us. We will check for conflicts and get back to you about next steps and cost.'}),
   el('div',{'class':'q-nav rev-act'},[
-   el('button',{type:'button','class':'btn btn-gold',text:'Email my answers',onclick:function(){
-     var full='mailto:'+EMAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(text);
-     var short='mailto:'+EMAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent('[Paste your answers here. They have been copied for you.]\n');
-     var long=full.length>7500;
-     copy(function(){ st.textContent=(long?'Your answers are long, so we copied them. Paste them into the email, then press send.':'Your email app should open now. Press send there.')+' If nothing opens, paste your copied answers into an email to '+EMAIL+'.'; });
-     location.href=long?short:full; }}),
+   sendBtn,
    el('button',{type:'button','class':'btn btn-quiet',text:'Copy my answers',onclick:function(){ copy(function(){ st.textContent='Copied. Paste into an email to '+EMAIL+'.'; }); }}),
    el('button',{type:'button','class':'btn btn-quiet',text:'Print or save as PDF',onclick:function(){ window.print(); }})]),
-  st,pre,
+  trap,st,mail,pre,
   el('div',{'class':'q-nav'},[el('button',{type:'button','class':'btn btn-quiet',text:'Back',onclick:function(){go(step-1);}}),el('button',{type:'button','class':'btn btn-quiet',text:'Erase my answers',onclick:function(){ S={areas:[],v:{}}; go(0); }})])
  ]));
+}
+function sent(urgentNow){
+ S={areas:[],v:{}}; step=0; root.textContent='';
+ root.appendChild(el('div',{'class':'rev'},[
+  el('h2',{tabindex:'-1',text:'Your answers have been sent'}),
+  el('p',{'class':'q-intro',text:'Thank you. We will check for conflicts first, then contact you about next steps and cost. We are not acting for you until we both agree in writing.'}),
+  urgentNow?el('div',{'class':'alert',role:'note'},[el('p',{},[el('strong',{text:'Your matter may be time-sensitive. Please also call '+PHONE+' today.'})]),el('p',{text:'Sending this form does not stop a deadline.'})]):null,
+  el('p',{'class':'q-intro',text:'Your answers have been cleared from this page.'}),
+  el('div',{'class':'q-nav'},[el('a',{'class':'btn btn-ink',href:'tel:+16047805565',text:'Call '+PHONE}),el('a',{'class':'btn btn-quiet',href:'/questions/',text:'Read common questions'})])
+ ]));
+ root.scrollIntoView({block:'start'}); root.querySelector('h2').focus({preventScroll:true});
 }
 var q=(/[?&]area=([a-z]+)/.exec(location.search)||[])[1]; if(q&&A[q]) S.areas=[q];
 render();
