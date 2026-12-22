@@ -16,9 +16,16 @@
 <meta property="og:url" content="https://lumenlawcorp.ca/">
 <meta property="og:locale" content="en_CA">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LegalService", "@id": "https://lumenlawcorp.ca/#firm", "name": "Lumen Law Corporation", "alternateName": "Haghighi Law Corporation", "url": "https://lumenlawcorp.ca/", "telephone": "+1-604-780-5565", "email": "info@lumenlawcorp.ca", "areaServed": {"@type": "AdministrativeArea", "name": "British Columbia"}, "address": {"@type": "PostalAddress", "addressLocality": "Vancouver", "addressRegion": "BC", "addressCountry": "CA"}, "employee": {"@type": "Person", "@id": "https://lumenlawcorp.ca/saeid-haghighi/#person"}}, {"@type": "Person", "@id": "https://lumenlawcorp.ca/saeid-haghighi/#person", "name": "Saeid Haghighi", "jobTitle": "Principal Lawyer", "url": "https://lumenlawcorp.ca/saeid-haghighi/", "worksFor": {"@id": "https://lumenlawcorp.ca/#firm"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Peter A. Allard School of Law, University of British Columbia"}, "knowsAbout": ["Family law", "Immigration and refugee law", "Personal injury", "Wills and estates", "Employment law", "Disability law"], "telephone": "+1-604-780-5565"}]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;500;600&display=swap">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#14233c">
+<meta property="og:image" content="https://lumenlawcorp.ca/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
@@ -30,20 +37,21 @@
   </defs>
 </svg>
 
+<a class="skip" href="#top">Skip to content</a>
 <header class="site">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Lumen Law Corporation, home">
+    <a class="logo" href="/" aria-label="Lumen Law Corporation, home">
       <svg viewBox="0 0 64 64" aria-hidden="true"><g clip-path="url(#starclip)"><polygon points="32,32 4,32 4,4" fill="#F3E3B5"/><polygon points="32,32 32,4 4,4" fill="#E2CA8C"/><polygon points="32,32 32,4 60,4" fill="#C4A460"/><polygon points="32,32 60,4 60,32" fill="#E6CF92"/><polygon points="32,32 60,32 60,60" fill="#7A5E2A"/><polygon points="32,32 60,60 32,60" fill="#9C7C3C"/><polygon points="32,32 32,60 4,60" fill="#C4A460"/><polygon points="32,32 4,60 4,32" fill="#8E7036"/></g></svg>
       <span class="words"><span class="w1">LUMEN LAW</span><span class="w2">CORPORATION</span></span>
     </a>
     <nav class="main" aria-label="Main">
       <a href="/#services">Services</a>
-      <a href="/saeid-haghighi/">Our Lawyer</a>
-      <a href="/#faq">FAQ</a>
+      <a href="/questions/">Common questions</a>
       <a href="/articles/">Guides</a>
+      <a href="/saeid-haghighi/">Our lawyer</a>
       <a href="/contact/">Contact</a>
       <a class="lang" href="/fa/" hreflang="fa" lang="fa">فارسی</a>
-      <a class="btn btn-gold head-cta" href="/contact/">Get in touch</a>
+      <a class="btn btn-gold head-cta" href="/intake/">Start intake</a>
     </nav>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
   </div>
@@ -51,11 +59,11 @@
 <div class="mobile-nav" id="mobile-nav" hidden>
   <div class="wrap">
     <a href="/#services">Services</a>
-    <a href="/saeid-haghighi/">Our Lawyer</a>
-    <a href="/#faq">FAQ</a>
-      <a href="/articles/">Guides</a>
+    <a href="/questions/">Common questions</a>
+    <a href="/articles/">Guides</a>
+    <a href="/saeid-haghighi/">Our lawyer</a>
     <a href="/contact/">Contact</a>
-    <a href="/contact/">Get in touch</a>
+    <a href="/intake/">Start intake</a>
     <a class="lang" href="/fa/" hreflang="fa" lang="fa">فارسی</a>
   </div>
 </div>
@@ -63,13 +71,12 @@
 <main id="top">
   <section class="hero on-navy">
     <div class="wrap">
-      <p class="eyebrow">Vancouver · British Columbia</p>
       <h1>Clarity, <em>when it counts.</em></h1>
       <p class="sub">Legal problems feel lighter once someone explains them.</p>
       <p class="lede">Lumen Law Corporation helps individuals and families across British Columbia with family, immigration, real estate, estates, injury, employment and disability matters. You get straight answers about where you stand, a plan you can follow, and an advocate beside you in court.</p>
       <div class="actions">
-        <a class="btn btn-gold" href="/contact/">Book a consultation</a>
-        <a class="btn btn-line" href="#services">Our services</a>
+        <a class="btn btn-gold" href="/intake/">Start intake</a>
+        <a class="btn btn-line" href="/questions/">Find an answer</a>
       </div>
     </div>
     <svg class="skyline" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -96,119 +103,32 @@
 
   <section class="intro">
     <div class="wrap">
-      <div>
+      <div class="lead">
         <h2>Most people meet a lawyer on one of the hardest days of their year.</h2>
-        <h2>We keep that in mind.</h2>
+        <p>You deserve to understand what is happening and why, in plain language, from the first conversation on. Start with what sounds like you.</p>
+        <p><a class="more" href="/questions/">See every question we answer</a></p>
       </div>
-      <div class="body">
-        <p>A separation, a refugee hearing, an injury, a lost job, a parent's estate: these matters reach into every part of your life. You deserve to understand what is happening and why, in plain language, from the first meeting on.</p>
-        <p>We give practical advice grounded in British Columbia law, tell you honestly what to expect, and do the careful preparation that makes a difference in front of a judge or tribunal member.</p>
-      </div>
+      <ul class="sits"><li><a href="/questions/family-law/#property">We’re separating</a></li><li><a href="/questions/family-law/#relocate">The other parent wants to move away with our child</a></li><li><a href="/questions/employment-law/#sign">I’ve been let go, and there is an offer to sign</a></li><li><a href="/questions/immigration-refugee-law/#refused-claim">My refugee claim was refused</a></li><li><a href="/questions/immigration-refugee-law/#status-expired">My permit has expired</a></li><li><a href="/questions/disability-law/#ltd-denied">My disability benefits were cut off</a></li><li><a href="/questions/wills-estates/#contest">I was left out of a parent’s will</a></li><li><a href="/questions/wills-estates/#executor">I’m the executor and don’t know where to start</a></li><li><a href="/questions/personal-injury/#slip-fall">I was hurt in a fall</a></li></ul>
     </div>
   </section>
 
   <section class="services" id="services">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow">Our services</p>
-        <h2>Here's what we do best.</h2>
-        <p>A full-service practice for the legal moments that matter most to people. We appear in the Provincial Court and Supreme Court of British Columbia and before the Immigration and Refugee Board of Canada.</p>
+        <h2>Areas of law</h2>
+        <p>We appear in the Provincial Court and Supreme Court of British Columbia and before the Immigration and Refugee Board of Canada. We accept Legal Aid BC referrals for family and immigration matters.</p>
       </div>
-      <div class="cards">
-        <article class="card">
-          <svg class="star" viewBox="0 0 64 64" aria-hidden="true"><use href="#star" fill="#c9a44c"/></svg>
-          <h3>Family Law</h3>
-          <ul>
-            <li>Parenting time, guardianship and decision-making</li>
-            <li>Child and spousal support, variations and arrears</li>
-            <li>Protection orders</li>
-            <li>Separation agreements and independent legal advice</li>
-          </ul>
-          <a class="arrow" href="/family-law-vancouver/">Family law <span>→</span></a>
-        </article>
-        <article class="card">
-          <svg class="star" viewBox="0 0 64 64" aria-hidden="true"><use href="#star" fill="#c9a44c"/></svg>
-          <h3>Immigration &amp; Refugee</h3>
-          <ul>
-            <li>Refugee claims and hearings before the IRB</li>
-            <li>Humanitarian and compassionate applications</li>
-            <li>Guardianship and travel documents for family abroad</li>
-          </ul>
-          <a class="arrow" href="/immigration-refugee-law-vancouver/">Immigration <span>→</span></a>
-        </article>
-        <article class="card">
-          <svg class="star" viewBox="0 0 64 64" aria-hidden="true"><use href="#star" fill="#c9a44c"/></svg>
-          <h3>Real Estate</h3>
-          <ul>
-            <li>Residential purchases and sales</li>
-            <li>Refinancing and mortgages</li>
-            <li>Title transfers between family members</li>
-          </ul>
-          <a class="arrow" href="/real-estate-law-vancouver/">Real estate <span>→</span></a>
-        </article>
-        <article class="card">
-          <svg class="star" viewBox="0 0 64 64" aria-hidden="true"><use href="#star" fill="#c9a44c"/></svg>
-          <h3>Wills &amp; Estates</h3>
-          <ul>
-            <li>Wills, powers of attorney and representation agreements</li>
-            <li>Probate and estate administration</li>
-            <li>Wills variation and estate disputes</li>
-          </ul>
-          <a class="arrow" href="/wills-estates-vancouver/">Wills &amp; estates <span>→</span></a>
-        </article>
-        <article class="card">
-          <svg class="star" viewBox="0 0 64 64" aria-hidden="true"><use href="#star" fill="#c9a44c"/></svg>
-          <h3>Personal Injury</h3>
-          <ul>
-            <li>Injuries from slips, falls and other accidents</li>
-            <li>ICBC accident benefit disputes</li>
-            <li>Assessing what your claim is worth</li>
-          </ul>
-          <a class="arrow" href="/personal-injury-lawyer-vancouver/">Personal injury <span>→</span></a>
-        </article>
-        <article class="card">
-          <svg class="star" viewBox="0 0 64 64" aria-hidden="true"><use href="#star" fill="#c9a44c"/></svg>
-          <h3>Negligence</h3>
-          <ul>
-            <li>Occupiers' liability claims</li>
-            <li>Professional negligence</li>
-            <li>Property damage and loss caused by others</li>
-          </ul>
-          <a class="arrow" href="/negligence-claims-vancouver/">Negligence <span>→</span></a>
-        </article>
-        <article class="card">
-          <svg class="star" viewBox="0 0 64 64" aria-hidden="true"><use href="#star" fill="#c9a44c"/></svg>
-          <h3>Employment</h3>
-          <ul>
-            <li>Wrongful dismissal and severance review</li>
-            <li>Employment contracts and termination clauses</li>
-            <li>Workplace disputes and negotiated exits</li>
-          </ul>
-          <a class="arrow" href="/employment-law-vancouver/">Employment <span>→</span></a>
-        </article>
-        <article class="card">
-          <svg class="star" viewBox="0 0 64 64" aria-hidden="true"><use href="#star" fill="#c9a44c"/></svg>
-          <h3>Disability Law</h3>
-          <ul>
-            <li>Long-term disability insurance claims</li>
-            <li>CPP disability and provincial disability benefits</li>
-            <li>Appeals of denied applications</li>
-          </ul>
-          <a class="arrow" href="/disability-law-vancouver/">Disability law <span>→</span></a>
-        </article>
-      </div>
-      <div class="after">
-        <a class="btn btn-ink" href="/contact/">Work with us</a>
-        <p>Not sure which area your matter falls under? Call us and we'll sort it out together. We also accept Legal Aid BC referrals for family and immigration matters.</p>
-      </div>
+      <ul class="dir"><li><h3><a href="/family-law-vancouver/">Family law</a></h3><p>Separation, parenting, support, property and safety</p><p class="acts"><a href="/questions/family-law/">Common questions</a><a href="/intake/?area=family">Start intake</a></p></li><li><h3><a href="/immigration-refugee-law-vancouver/">Immigration and refugee law</a></h3><p>Refugee claims, refusals, sponsorship, status and removal</p><p class="acts"><a href="/questions/immigration-refugee-law/">Common questions</a><a href="/intake/?area=immigration">Start intake</a></p></li><li><h3><a href="/wills-estates-vancouver/">Wills and estates</a></h3><p>Wills, probate, executors and estate disputes</p><p class="acts"><a href="/questions/wills-estates/">Common questions</a><a href="/intake/?area=wills">Start intake</a></p></li><li><h3><a href="/employment-law-vancouver/">Employment law</a></h3><p>Termination, severance, contracts and discrimination</p><p class="acts"><a href="/questions/employment-law/">Common questions</a><a href="/intake/?area=employment">Start intake</a></p></li><li><h3><a href="/disability-law-vancouver/">Disability benefits</a></h3><p>Long-term disability insurance, CPP disability and PWD</p><p class="acts"><a href="/questions/disability-law/">Common questions</a><a href="/intake/?area=disability">Start intake</a></p></li><li><h3><a href="/personal-injury-lawyer-vancouver/">Personal injury</a></h3><p>Falls, accidents and ICBC benefit disputes</p><p class="acts"><a href="/questions/personal-injury/">Common questions</a><a href="/intake/?area=injury">Start intake</a></p></li><li><h3><a href="/negligence-claims-vancouver/">Negligence</a></h3><p>Professional mistakes, property damage and other losses</p><p class="acts"><a href="/questions/negligence/">Common questions</a><a href="/intake/?area=negligence">Start intake</a></p></li><li><h3><a href="/real-estate-law-vancouver/">Real estate</a></h3><p>Buying, selling, transferring and refinancing property</p><p class="acts"><a href="/questions/real-estate-law/">Common questions</a><a href="/intake/?area=realestate">Start intake</a></p></li></ul>
+      <p class="after">Not sure which one fits? Choose “I’m not sure” on the <a href="/intake/?area=unsure">intake form</a> and we will work it out with you.</p>
     </div>
   </section>
+
+  <section class="recent"><div class="wrap"><div class="sec-head"><h2>Recent cases, in plain language</h2></div><div class="cases three"><article class="case"><h3><a href="https://www.scc-csc.ca/judgments-jugements/cb/2026/41061/" rel="noopener">Ahluwalia v. Ahluwalia</a></h3><p class="cite">2026 SCC 16, Supreme Court of Canada</p><p>The Court recognized a new civil claim for intimate partner violence. It turned down the broader claim for “family violence” that the trial judge had created.</p><p><strong>Why it matters.</strong> A person harmed by coercive control may be able to ask for compensation for that harm itself, rather than relying only on claims such as assault.</p></article><article class="case"><h3><a href="https://www.canlii.org/en/bc/bcsc/doc/2026/2026bcsc1250/2026bcsc1250.html" rel="noopener">Hedrick v. Johnston Meier Insurance Agencies Ltd.</a></h3><p class="cite">2026 BCSC 1250, BC Supreme Court</p><p>An insurance producer developed PTSD after a client’s representative stalked her for years. Her employer ended her job, relying on a finding that her injury was permanent. The court awarded nine months’ pay, about $116,000, but no punitive or aggravated damages.</p><p><strong>Why it matters.</strong> A long illness does not automatically excuse an employer from giving notice, especially where its own conduct contributed to the illness.</p></article><article class="case"><h3><a href="https://www.canlii.org/en/bc/bcsc/doc/2026/2026bcsc461/2026bcsc461.html" rel="noopener">Cusack v. Cusack</a></h3><p class="cite">2026 BCSC 461, BC Supreme Court</p><p>A father left his adult daughter out of an estate worth about $420,000. They had been estranged for more than 30 years. The judge dismissed her claim.</p><p><strong>Why it matters.</strong> Adult children can bring a claim, but they do not always win. A real and lasting estrangement can justify leaving someone out.</p></article></div><p><a class="more" href="/recent-cases/">All recent cases and changes</a></p></div></section>
 
   <section id="team">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow">Get to know us</p>
-        <h2>The lawyer you'll work with.</h2>
+        <h2>The lawyer you’ll work with</h2>
       </div>
       <div class="profile profile-solo">
         <div class="person">
@@ -235,8 +155,7 @@
   <section class="faq" id="faq">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow">Frequently asked questions</p>
-        <h2>Before you call.</h2>
+        <h2>Working with us</h2>
       </div>
       <div class="faq-grid">
         <div class="faq-item">
@@ -267,15 +186,14 @@
     </div>
   </section>
 
-  <section class="guides-strip"><div class="wrap"><div class="sec-head"><p class="eyebrow">Guides</p><h2>Read before you decide.</h2><p>Plain-language answers to the questions families ask most.</p></div><div class="related"><a href="/articles/separation-dos-and-donts-bc/">Separating in BC: Dos and Don'ts</a><a href="/articles/child-support-bc/">Child Support in BC: How It Works</a><a href="/articles/parenting-time-guardianship-bc/">Parenting Time and Guardianship in BC</a><a href="/articles/">All guides</a></div></div></section>
+  <section class="guides-strip"><div class="wrap"><div class="sec-head"><h2>Family law guides</h2><p>Plain-language answers to the questions families ask most.</p></div><div class="related"><a href="/articles/separation-dos-and-donts-bc/">Separating in BC: Dos and Don'ts</a><a href="/articles/child-support-bc/">Child Support in BC: How It Works</a><a href="/articles/parenting-time-guardianship-bc/">Parenting Time and Guardianship in BC</a><a href="/articles/">All guides</a></div></div></section>
 
   <section class="talk on-navy" id="contact">
     <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#star" fill="#c9a44c"/></svg>
     <div class="wrap">
       <div class="intro-t">
-        <p class="eyebrow">Get in touch</p>
-        <h2>Let's talk.</h2>
-        <p>Call or email to arrange a consultation. Please don't send confidential details until we have spoken and confirmed we can act for you.</p>
+        <h2>Let’s talk</h2>
+        <p>Call, email, or <a href="/intake/">start with the intake form</a>. Please keep to the basic facts until we have confirmed that we can act for you.</p>
       </div>
       <div class="lines">
         <div class="line">
@@ -293,8 +211,7 @@
   <section class="meet" id="meet">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow">Visit us</p>
-        <h2>Let's meet.</h2>
+        <h2>Where we meet</h2>
       </div>
       <div class="grid">
         <div class="place">
@@ -314,23 +231,24 @@
 
 <footer>
   <div class="wrap">
-    <div class="top">
-      <a class="logo" href="#top" aria-label="Lumen Law Corporation, back to top">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><g clip-path="url(#starclip)"><polygon points="32,32 4,32 4,4" fill="#F3E3B5"/><polygon points="32,32 32,4 4,4" fill="#E2CA8C"/><polygon points="32,32 32,4 60,4" fill="#C4A460"/><polygon points="32,32 60,4 60,32" fill="#E6CF92"/><polygon points="32,32 60,32 60,60" fill="#7A5E2A"/><polygon points="32,32 60,60 32,60" fill="#9C7C3C"/><polygon points="32,32 32,60 4,60" fill="#C4A460"/><polygon points="32,32 4,60 4,32" fill="#8E7036"/></g></svg>
-        <span class="words"><span class="w1">LUMEN LAW</span><span class="w2">CORPORATION</span></span>
-      </a>
-      <dl class="contact">
-        <dt>Phone</dt><dd>604-780-5565</dd>
-        <dt>Email</dt><dd>info@lumenlawcorp.ca</dd>
-        <dt>Office</dt><dd>Vancouver, BC · by appointment</dd>
-      </dl>
+    <div class="foot">
+      <div class="foot-id">
+        <a class="logo" href="/" aria-label="Lumen Law Corporation, home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><g clip-path="url(#starclip)"><polygon points="32,32 4,32 4,4" fill="#F3E3B5"/><polygon points="32,32 32,4 4,4" fill="#E2CA8C"/><polygon points="32,32 32,4 60,4" fill="#C4A460"/><polygon points="32,32 60,4 60,32" fill="#E6CF92"/><polygon points="32,32 60,32 60,60" fill="#7A5E2A"/><polygon points="32,32 60,60 32,60" fill="#9C7C3C"/><polygon points="32,32 32,60 4,60" fill="#C4A460"/><polygon points="32,32 4,60 4,32" fill="#8E7036"/></g></svg>
+      <span class="words"><span class="w1">LUMEN LAW</span><span class="w2">CORPORATION</span></span>
+        </a>
+        <p><a href="tel:+16047805565">604-780-5565</a><br><a href="mailto:info@lumenlawcorp.ca">info@lumenlawcorp.ca</a><br>Vancouver, BC, by appointment</p>
+      </div>
+      <nav aria-label="Areas of law"><h2>Areas of law</h2><ul class="two"><li><a href="/family-law-vancouver/">Family law</a></li><li><a href="/immigration-refugee-law-vancouver/">Immigration and refugee law</a></li><li><a href="/wills-estates-vancouver/">Wills and estates</a></li><li><a href="/employment-law-vancouver/">Employment law</a></li><li><a href="/disability-law-vancouver/">Disability benefits</a></li><li><a href="/personal-injury-lawyer-vancouver/">Personal injury</a></li><li><a href="/negligence-claims-vancouver/">Negligence</a></li><li><a href="/real-estate-law-vancouver/">Real estate</a></li></ul></nav>
+      <nav aria-label="Information"><h2>Information</h2><ul><li><a href="/questions/">Common questions</a></li><li><a href="/recent-cases/">Recent cases</a></li><li><a href="/articles/">Guides</a></li><li><a href="/saeid-haghighi/">Our lawyer</a></li><li><a href="/intake/">Start intake</a></li><li><a href="/fa/" hreflang="fa" lang="fa">فارسی</a></li></ul></nav>
     </div>
     <div class="bottom">
       <p>© 2026 Lumen Law Corporation (formerly Haghighi Law Corporation)</p>
-      <p>The information on this website is general information, not legal advice. Contacting us does not create a lawyer–client relationship.</p>
+      <p>The information on this website is general information, not legal advice. Contacting us or completing the intake form does not create a lawyer–client relationship.</p>
     </div>
   </div>
 </footer>
+<div class="callbar"><a href="tel:+16047805565">Call</a><a href="/intake/">Start intake</a></div>
 
 <script src="/assets/site.js"></script>
 

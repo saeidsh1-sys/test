@@ -30,3 +30,19 @@
     });
   });
 })();
+(function(){
+  /* Open the question named in the address */
+  function open(){ var id=decodeURIComponent(location.hash.slice(1)); var d=id&&document.getElementById(id); if(d&&d.tagName==='DETAILS'){ d.open=true; d.scrollIntoView({block:'start'}); } }
+  window.addEventListener('hashchange',open); open();
+  /* Search on the common questions page */
+  var q=document.getElementById('q'); if(!q) return;
+  var none=document.getElementById('q-none');
+  q.addEventListener('input',function(){
+    var ws=q.value.toLowerCase().split(/\s+/).filter(Boolean), any=false;
+    document.querySelectorAll('[data-g]').forEach(function(g){
+      var n=0; g.querySelectorAll('a[data-s]').forEach(function(a){ var ok=ws.every(function(w){return a.dataset.s.indexOf(w)>-1;}); a.parentNode.hidden=!ok; if(ok) n++; });
+      g.hidden=!n; if(n) any=true;
+    });
+    none.hidden=any;
+  });
+})();
