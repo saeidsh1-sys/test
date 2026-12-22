@@ -3,7 +3,12 @@
 'use strict';
 var root=document.getElementById('intake'); if(!root) return;
 var EMAIL='info@lumenlawcorp.ca', PHONE='604-780-5565';
-var ENDPOINT='__ENDPOINT__';
+var ENDPOINT='';                       /* address of the receiving script; empty = send through the visitor's email app */
+var DIRECT=/^https:/.test(ENDPOINT);
+/* Farsi: labels are looked up here, answers are always stored in English so the firm's summary is in English */
+var FA=document.documentElement.lang==='fa', DICT=window.INTAKE_FA||{};
+function T(x){ return FA&&typeof x==='string'&&DICT.hasOwnProperty(x)?DICT[x]:x; }
+function TF(x,a,b){ return T(x).replace('{a}',a).replace('{b}',b); }
 var S={areas:[],v:{}}, step=0;
 
 var YN=['Yes','No'], YNU=['Yes','No','Not sure'];
@@ -219,13 +224,13 @@ function steps(){ return ['area'].concat(S.areas,['timing','people','about','rev
 function def(id){ return A[id]||COMMON[id]; }
 function field(k){ var r=null; [A,COMMON].forEach(function(G){ Object.keys(G).forEach(function(a){ G[a].f.forEach(function(f){ if(f.k===k) r=f; }); }); }); return r; }
 function visible(k){ var f=field(k); return !f.w||!!f.w(); }
-function el(t,a,c){ var e=document.createElement(t); if(a) Object.keys(a).forEach(function(k){ if(k==='text') e.textContent=a[k]; else if(k.slice(0,2)==='on') e.addEventListener(k.slice(2),a[k]); else if(a[k]!==null&&a[k]!==undefined&&a[k]!==false) e.setAttribute(k,a[k]===true?'':a[k]); }); (c||[]).forEach(function(x){ if(x) e.appendChild(x); }); return e; }
+function el(t,a,c){ var e=document.createElement(t); if(a) Object.keys(a).forEach(function(k){ if(k==='text') e.textContent=T(a[k]); else if(k==='raw') e.textContent=a[k]; else if(k==='aria-label') e.setAttribute(k,T(a[k])); else if(k.slice(0,2)==='on') e.addEventListener(k.slice(2),a[k]); else if(a[k]!==null&&a[k]!==undefined&&a[k]!==false) e.setAttribute(k,a[k]===true?'':a[k]); }); (c||[]).forEach(function(x){ if(x) e.appendChild(x); }); return e; }
 
 /* ---------- summary ---------- */
 function val(f){ var v=S.v[f.k]; if(v===undefined||v===''||(Array.isArray(v)&&!v.length)) return ''; if(f.t==='date'){ return fmt(D(f.k)); } return Array.isArray(v)?v.join('; '):String(v).trim(); }
 function summary(){
  var L=[], u=urgent(), lim=limits(); function sec(t){ L.push('',t.toUpperCase()); }
- L.push('LUMEN LAW INTAKE','Completed '+fmt(new Date()));
+ L.push('LUMEN LAW INTAKE','Completed '+fmt(new Date())+(FA?', on the Farsi form. Typed answers may be in Farsi.':''));
  sec('At a glance');
  L.push('Name: '+(S.v.a_name||''),'Area: '+S.areas.map(function(a){return A[a].name;}).join(', '));
  L.push('Time-sensitive: '+(u.length?u.join('; '):'Nothing flagged from the answers'));
@@ -239,13 +244,22 @@ function summary(){
  return L.join('\n').replace(/\n{3,}/g,'\n\n');
 }
 
+/* Farsi visitors check their answers in Farsi; the English summary is shown below it */
+function answers(){
+ var secs=[]; steps().slice(1,-1).forEach(function(id){ var d=def(id), rows=d.f.filter(function(f){return (!f.w||f.w())&&val(f);}); if(!rows.length) return;
+  secs.push(el('h3',{text:d.name})); secs.push(el('dl',{},rows.reduce(function(o,f){ var v=S.v[f.k]; o.push(el('dt',{text:f.l})); o.push(el('dd',{dir:'auto',raw:f.o?(Array.isArray(v)?v:[v]).map(T).join('، '):f.t==='date'?v:val(f)})); return o; },[]))); });
+ return el('div',{'class':'ansfa'},secs);
+}
+
 /* ---------- render ---------- */
 var wraps=[];
 function set(k,v){ S.v[k]=v; refresh(); }
-function refresh(){ wraps.forEach(function(x){ x.el.hidden=!!(x.f.w&&!x.f.w()); if(x.f.note){ var n=x.f.note(); x.note.textContent=n; x.note.hidden=!n; } }); }
+function refresh(){ wraps.forEach(function(x){ x.el.hidden=!!(x.f.w&&!x.f.w()); if(x.f.note){ var n=x.f.note(); x.note.textContent=T(n); x.note.hidden=!n; } }); }
 function control(f){
  var id='f_'+f.k, body, group=f.t==='radio'||f.t==='check';
- var hint=f.h?el('p',{'class':'q-hint',id:id+'_h',text:f.h}):null, d=f.h?id+'_h':null;
+ var ht=FA&&f.t==='date'?(f.h?T(f.h)+' ':'')+'تاریخ را به میلادی وارد کنید.':f.h?T(f.h):'';
+ if(FA&&f.k==='a_name') ht='لطفاً نام را به حروف انگلیسی، مانند مدارک شناسایی، بنویسید.';
+ var hint=ht?el('p',{'class':'q-hint',id:id+'_h',raw:ht}):null, d=ht?id+'_h':null;
  var label=f.l;
  if(group){
   body=el('div',{'class':'opts'},f.o.map(function(o,i){
@@ -257,16 +271,17 @@ function control(f){
  } else if(f.t==='select'){
   body=el('select',{id:id,'aria-describedby':d,onchange:function(){ set(f.k,this.value); clear(w); }},[el('option',{value:'',text:'Choose one'})].concat(f.o.map(function(o){ return el('option',{value:o,text:o}); }))); body.value=S.v[f.k]||'';
  } else if(f.t==='area'){
-  body=el('textarea',{id:id,rows:4,maxlength:1200,'aria-describedby':d,oninput:function(){ set(f.k,this.value); clear(w); }}); body.value=S.v[f.k]||'';
+  body=el('textarea',{id:id,rows:4,maxlength:1200,'aria-describedby':d,oninput:function(){ set(f.k,digits(this.value)); clear(w); }}); body.value=S.v[f.k]||'';
  } else {
-  body=el('input',{id:id,type:f.t,autocomplete:f.ac||'off','aria-describedby':d,min:f.t==='number'?'0':null,max:f.t==='date'?'2099-12-31':null,oninput:function(){ set(f.k,this.value); clear(w); }}); body.value=S.v[f.k]||'';
+  body=el('input',{id:id,type:f.t,autocomplete:f.ac||'off','aria-describedby':d,min:f.t==='number'?'0':null,max:f.t==='date'?'2099-12-31':null,oninput:function(){ set(f.k,digits(this.value)); clear(w); }}); body.value=S.v[f.k]||'';
  }
  var err=el('p',{'class':'q-err',role:'alert',hidden:true}), note=el('p',{'class':'q-note',role:'status',hidden:true});
  var kids=group?[el('legend',{text:label}),hint,body,note,err]:[el('label',{'for':id,'class':'q-label',text:label}),hint,body,note,err];
  var w=el(group?'fieldset':'div',{'class':'q q-'+f.t,'data-k':f.k},kids); wraps.push({el:w,f:f,note:note}); return w;
 }
 function clear(w){ var e=w.querySelector('.q-err'); e.hidden=true; w.classList.remove('bad'); }
-function fail(k,msg){ var w=root.querySelector('[data-k="'+k+'"]'); if(!w) return; var e=w.querySelector('.q-err'); e.textContent=msg; e.hidden=false; w.classList.add('bad'); return w; }
+function digits(s){ return s.replace(/[\u06F0-\u06F9\u0660-\u0669]/g,function(c){ return String.fromCharCode(48+(c.charCodeAt(0)&15)); }); }
+function fail(k,msg){ var w=root.querySelector('[data-k="'+k+'"]'); if(!w) return; var e=w.querySelector('.q-err'); e.textContent=T(msg); e.hidden=false; w.classList.add('bad'); return w; }
 function check(id){
  var first=null, d=def(id); if(!d) return true;
  d.f.forEach(function(f){ if(f.req&&(!f.w||f.w())&&!val(f)){ var w=fail(f.k,f.t==='check'?'Choose at least one.':f.t==='radio'?'Choose one.':'Fill this in to continue.'); first=first||w; } });
@@ -277,7 +292,7 @@ function check(id){
 function go(n){ step=Math.max(0,Math.min(n,steps().length-1)); render(); root.scrollIntoView({block:'start'}); var h=root.querySelector('h2'); if(h) h.focus({preventScroll:true}); }
 function progress(){
  var s=steps(), t=S.areas.length?s.length:6;
- return el('div',{'class':'prog'},[el('p',{text:'Step '+(step+1)+' of '+t}),el('div',{'class':'bar',role:'progressbar','aria-label':'Progress','aria-valuemin':1,'aria-valuemax':t,'aria-valuenow':step+1},[el('span',{style:'width:'+Math.round((step+1)/t*100)+'%'})])]);
+ return el('div',{'class':'prog'},[el('p',{raw:TF('Step {a} of {b}',step+1,t)}),el('div',{'class':'bar',role:'progressbar','aria-label':'Progress','aria-valuemin':1,'aria-valuemax':t,'aria-valuenow':step+1},[el('span',{style:'width:'+Math.round((step+1)/t*100)+'%'})])]);
 }
 function nav(next,label){ return el('div',{'class':'q-nav'},[step?el('button',{type:'button','class':'btn btn-quiet',text:'Back',onclick:function(){go(step-1);}}):null,el('button',{type:'submit','class':'btn btn-ink',text:label||'Continue'})]); }
 function form(kids,ok){ return el('form',{novalidate:true,onsubmit:function(e){ e.preventDefault(); ok(); }},kids); }
@@ -293,7 +308,7 @@ function render(){
   var cerr=el('p',{'class':'q-err',role:'alert',hidden:true,text:'Tick the box to continue.'});
   root.appendChild(form([el('fieldset',{'class':'q'},[el('legend',{},[el('h2',{tabindex:'-1',text:'What do you need help with?'})]),el('p',{'class':'q-hint',text:'Choose one or more. Many problems overlap, such as separation and immigration.'}),grid,err]),
    el('div',{'class':'consent'},[el('label',{'for':'consent'},[ok,el('span',{text:'I understand that this form does not make Lumen Law my lawyer, that no time limit is protected until we agree in writing, and that email is not completely secure.'})]),cerr]),nav()],function(){
-   if(!S.areas.length){ err.textContent='Choose at least one. Pick “I’m not sure” if nothing fits.'; err.hidden=false; err.scrollIntoView({block:'center'}); return; }
+   if(!S.areas.length){ err.textContent=T('Choose at least one. Pick “I’m not sure” if nothing fits.'); err.hidden=false; err.scrollIntoView({block:'center'}); return; }
    if(!S.ok){ cerr.hidden=false; ok.focus(); return; } go(1); }));
  } else if(id==='review') review();
  else { var d=def(id); root.appendChild(form([el('h2',{tabindex:'-1',text:d.name}),d.intro?el('p',{'class':'q-intro',text:d.intro}):null].concat(d.f.map(control),[nav(null,id==='about'?'Review my answers':'Continue')]),function(){ if(check(id)) go(step+1); })); refresh(); }
@@ -301,34 +316,36 @@ function render(){
 function review(){
  var text=summary(), u=urgent(), st=el('p',{'class':'q-status',role:'status'});
  var subj='Intake: '+S.areas.map(function(a){return a==='unsure'?'General':A[a].name;}).join(', ')+' - '+(S.v.a_name||'');
- function copy(done){ var ta=pre; function sel(){ var r=document.createRange(); r.selectNodeContents(ta); var s=getSelection(); s.removeAllRanges(); s.addRange(r); st.textContent='Your answers are selected. Copy them with your keyboard or the menu.'; }
+ function copy(done){ var ta=pre; function sel(){ if(eng) eng.open=true; var r=document.createRange(); r.selectNodeContents(ta); var s=getSelection(); s.removeAllRanges(); s.addRange(r); st.textContent=T('Your answers are selected. Copy them with your keyboard or the menu.'); }
   try{ navigator.clipboard.writeText(text).then(done,sel); }catch(e){ sel(); } }
  function byEmail(){
   var full='mailto:'+EMAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(text);
   var short='mailto:'+EMAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent('[Paste your answers here. They have been copied for you.]\n');
   var long=full.length>7500;
-  copy(function(){ st.textContent=(long?'Your answers are long, so we copied them. Paste them into the email, then press send.':'Your email app should open now. Press send there.')+' If nothing opens, paste your copied answers into an email to '+EMAIL+'.'; });
+  copy(function(){ st.textContent=T(long?'Your answers are long, so we copied them. Paste them into the email, then press send.':'Your email app should open now. Press send there.')+' '+TF('If nothing opens, paste your copied answers into an email to {a}.',EMAIL); });
   location.href=long?short:full; }
  var trap=el('input',{type:'text',name:'website',tabindex:'-1',autocomplete:'off','aria-hidden':'true','class':'hp'});
  var mail=el('button',{type:'button','class':'btn btn-quiet',text:'Email my answers instead',hidden:true,onclick:byEmail});
+ var emailBtn=DIRECT?null:el('button',{type:'button','class':'btn btn-gold',text:'Email my answers',onclick:byEmail});
  var sendBtn=el('button',{type:'button','class':'btn btn-gold',text:'Send my answers',onclick:function(){
-  sendBtn.disabled=true; sendBtn.textContent='Sending'; st.textContent='';
+  sendBtn.disabled=true; sendBtn.textContent=T('Sending'); st.textContent='';
   var ctl=window.AbortController?new AbortController():null, tm=setTimeout(function(){ if(ctl) ctl.abort(); },25000);
   var name=S.v.a_name||'', email=S.v.a_email||'';
   fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},signal:ctl?ctl.signal:undefined,body:JSON.stringify({summary:text,name:name,email:email,canEmail:!has('a_vm','No, please do not leave messages'),areas:S.areas.map(function(a){return a==='unsure'?'General':A[a].name;}).join(', '),urgent:u.length>0,website:trap.value})})
   .then(function(r){ return r.json(); }).then(function(r){ clearTimeout(tm); if(!r||!r.ok) throw new Error('refused'); sent(u.length>0); })
-  .catch(function(){ clearTimeout(tm); sendBtn.disabled=false; sendBtn.textContent='Try again'; mail.hidden=false; st.textContent='Your answers may not have reached us. Try again, email them instead, or call '+PHONE+'.'; });
+  .catch(function(){ clearTimeout(tm); sendBtn.disabled=false; sendBtn.textContent=T('Try again'); mail.hidden=false; st.textContent=TF('Your answers may not have reached us. Try again, email them instead, or call {a}.',PHONE); });
  }});
- var pre=el('pre',{'class':'sum',id:'sum',tabindex:'0','aria-label':'Your answers',text:text});
+ var pre=el('pre',{'class':'sum',id:'sum',tabindex:'0','aria-label':'Your answers',raw:text});
+ var eng=FA?el('details',{'class':'eng'},[el('summary',{text:'See the English summary we receive'}),pre]):null;
  root.appendChild(el('div',{'class':'rev'},[
   el('h2',{tabindex:'-1',text:'Review and send'}),
-  u.length?el('div',{'class':'alert',role:'note'},[el('p',{},[el('strong',{text:'Your matter may be time-sensitive.'})]),el('p',{text:'Please send this now and also call '+PHONE+'. A form or an email does not stop a deadline. If a date has already passed, still call, because exceptions sometimes apply.'})]):null,
-  el('p',{'class':'q-intro',text:'Nothing has been sent yet. Check your answers, then send them to us. We will check for conflicts and get back to you about next steps and cost.'}),
+  u.length?el('div',{'class':'alert',role:'note'},[el('p',{},[el('strong',{text:'Your matter may be time-sensitive.'})]),el('p',{raw:TF('Please send this now and also call {a}. A form or an email does not stop a deadline. If a date has already passed, still call, because exceptions sometimes apply.',PHONE)})]):null,
+  el('p',{'class':'q-intro',text:DIRECT?'Nothing has been sent yet. Check your answers, then send them to us. We will check for conflicts and get back to you about next steps and cost.':'Nothing has been sent yet. “Email my answers” opens your email app with everything filled in, and you press send there. We will check for conflicts and get back to you about next steps and cost.'}),
   el('div',{'class':'q-nav rev-act'},[
-   sendBtn,
-   el('button',{type:'button','class':'btn btn-quiet',text:'Copy my answers',onclick:function(){ copy(function(){ st.textContent='Copied. Paste into an email to '+EMAIL+'.'; }); }}),
+   DIRECT?sendBtn:emailBtn,
+   el('button',{type:'button','class':'btn btn-quiet',text:'Copy my answers',onclick:function(){ copy(function(){ st.textContent=TF('Copied. Paste into an email to {a}.',EMAIL); }); }}),
    el('button',{type:'button','class':'btn btn-quiet',text:'Print or save as PDF',onclick:function(){ window.print(); }})]),
-  trap,st,mail,pre,
+  trap,st,mail,FA?answers():pre,eng,
   el('div',{'class':'q-nav'},[el('button',{type:'button','class':'btn btn-quiet',text:'Back',onclick:function(){go(step-1);}}),el('button',{type:'button','class':'btn btn-quiet',text:'Erase my answers',onclick:function(){ S={areas:[],v:{}}; go(0); }})])
  ]));
 }
@@ -337,9 +354,9 @@ function sent(urgentNow){
  root.appendChild(el('div',{'class':'rev'},[
   el('h2',{tabindex:'-1',text:'Your answers have been sent'}),
   el('p',{'class':'q-intro',text:'Thank you. We will check for conflicts first, then contact you about next steps and cost. We are not acting for you until we both agree in writing.'}),
-  urgentNow?el('div',{'class':'alert',role:'note'},[el('p',{},[el('strong',{text:'Your matter may be time-sensitive. Please also call '+PHONE+' today.'})]),el('p',{text:'Sending this form does not stop a deadline.'})]):null,
+  urgentNow?el('div',{'class':'alert',role:'note'},[el('p',{},[el('strong',{raw:TF('Your matter may be time-sensitive. Please also call {a} today.',PHONE)})]),el('p',{text:'Sending this form does not stop a deadline.'})]):null,
   el('p',{'class':'q-intro',text:'Your answers have been cleared from this page.'}),
-  el('div',{'class':'q-nav'},[el('a',{'class':'btn btn-ink',href:'tel:+16047805565',text:'Call '+PHONE}),el('a',{'class':'btn btn-quiet',href:'/questions/',text:'Read common questions'})])
+  el('div',{'class':'q-nav'},[el('a',{'class':'btn btn-ink',href:'tel:+16047805565',raw:TF('Call {a}',PHONE)}),el('a',{'class':'btn btn-quiet',href:FA?'/fa/questions/':'/questions/',text:'Read common questions'})])
  ]));
  root.scrollIntoView({block:'start'}); root.querySelector('h2').focus({preventScroll:true});
 }

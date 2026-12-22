@@ -380,3 +380,31 @@ body:has(.callbar) footer{padding-bottom:7rem}}
 
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .btn[disabled]{opacity:.6;cursor:default}
+
+/* Farsi: December 2026 */
+html[lang="fa"] nav.main{gap:1.3rem}
+@media (max-width:1100px){html[lang="fa"] nav.main{display:none}html[lang="fa"] .menu-btn{display:inline-block}}
+@media (min-width:861px) and (max-width:1100px){html[lang="fa"] .mobile-nav:not([hidden]){display:block}}
+html[lang="fa"] .sits a{font-size:1.12rem;line-height:1.8}
+html[lang="fa"] .case h3{font-style:normal;font-size:1.15rem;font-weight:600}
+html[lang="fa"] .page-hero h1{font-size:clamp(1.9rem,5vw,3rem)}
+html[lang="fa"] .col > h2,html[lang="fa"] .caselist h2,html[lang="fa"] .hubg h2{font-size:1.5rem}
+html[lang="fa"] .panel h2,html[lang="fa"] .foot h2{font-size:1.15rem}
+html[lang="fa"] .intake h2,html[lang="fa"] .intake-head h1{font-size:clamp(1.5rem,4vw,2.1rem)}
+html[lang="fa"] .limits dd span{font-size:.82rem}
+html[dir="rtl"] .skip{left:auto;right:0;transform:translateY(-200%)}
+html[dir="rtl"] .skip:focus{transform:none;left:auto}
+html[dir="rtl"] .hp{left:auto;right:-9999px}
+html[dir="rtl"] .ans{padding:0 0 1.4rem 2rem}
+html[dir="rtl"] .qa summary::after{margin:0 0 0 .3rem}
+html[dir="rtl"] .q-note,html[dir="rtl"] .alert{border-left:0;border-right:3px solid var(--gold)}
+html[dir="rtl"] .foot-id .logo{justify-self:start}
+html[dir="rtl"] .plain{padding:0 1.1rem 0 0}
+html[dir="rtl"] input[type="tel"],html[dir="rtl"] input[type="email"]{direction:ltr;text-align:right}
+.ansfa{display:grid;gap:1rem;background:var(--paper-2);padding:1.4rem}
+.ansfa h3{font-size:1.1rem}
+.ansfa dl{margin:0;display:grid;gap:.15rem}
+.ansfa dt{color:var(--ink-soft);font-size:.93rem}
+.ansfa dd{text-align:right;margin:0 0 .6rem;font-weight:600;overflow-wrap:anywhere}
+.eng summary{cursor:pointer;color:var(--gold-text);font-weight:600;padding:.4rem 0}
+.eng .sum{direction:ltr;text-align:left}

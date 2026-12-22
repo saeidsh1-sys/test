@@ -38,7 +38,7 @@
   var q=document.getElementById('q'); if(!q) return;
   var none=document.getElementById('q-none');
   q.addEventListener('input',function(){
-    var ws=q.value.toLowerCase().split(/\s+/).filter(Boolean), any=false;
+    var ws=q.value.toLowerCase().replace(/\u064A/g,'\u06CC').replace(/\u0643/g,'\u06A9').split(/[\s\u200C]+/).filter(Boolean), any=false;
     document.querySelectorAll('[data-g]').forEach(function(g){
       var n=0; g.querySelectorAll('a[data-s]').forEach(function(a){ var ok=ws.every(function(w){return a.dataset.s.indexOf(w)>-1;}); a.parentNode.hidden=!ok; if(ok) n++; });
       g.hidden=!n; if(n) any=true;
